@@ -97,6 +97,46 @@ Older releases are preserved in the [changelog archive](docs/changelog-archive.m
 * **native:** a package-intent parse now sends the caller's `PATH` to the resident. The resident is long-lived, so its own `PATH` is the one it was spawned with; a manager it cannot resolve (`npx` from a test or tool directory) made the TypeScript launch evidence incomplete and sent a contained typecheck back to review even though the caller resolved the manager fine.
 * **native:** a resident that answers a context-digest request with its own error envelope is now reported by that code — and recorded against the resilience breaker — instead of being flattened into `native_context_digest_result_invalid`. An envelope outside the contract keeps its code in the rejection reason, and a rejected result names the contract clause that rejected it with the offending keys, so a foreign frame, a stale frame and a truncated read are no longer indistinguishable.
 
+## [3.63.0](https://github.com/hashgraph-online/hol-guard/compare/v3.62.0...v3.63.0) (2026-12-10)
+
+
+### Features
+
+* **browser:** show who owns the site and which files move on the approval card ([#9566](https://github.com/hashgraph-online/hol-guard/issues/9566)) ([04c7eca](https://github.com/hashgraph-online/hol-guard/commit/04c7ecac4359349a3c38c732fb207c0e7ec3e975))
+* **cigar:** point Claude Code at definitions and failing tests after a tool call ([#9557](https://github.com/hashgraph-online/hol-guard/issues/9557)) ([4e644ff](https://github.com/hashgraph-online/hol-guard/commit/4e644ff822f3f664f8d053fd1c4a79e5a1337002))
+* **guard:** run contained pytest with quieter output ([#9565](https://github.com/hashgraph-online/hol-guard/issues/9565)) ([9eb1ad3](https://github.com/hashgraph-online/hol-guard/commit/9eb1ad321ae38d15a262e924b09c6cae51b62a8e))
+* **hook-review:** move fence retry decisions into resident ([#9481](https://github.com/hashgraph-online/hol-guard/issues/9481)) ([e3a237a](https://github.com/hashgraph-online/hol-guard/commit/e3a237a6eca3c3be3dca494ae3db0df27919f536))
+
+
+### Bug Fixes
+
+* **dashboard:** drop the file chip the upload row already covers ([#9576](https://github.com/hashgraph-online/hol-guard/issues/9576)) ([922c05b](https://github.com/hashgraph-online/hol-guard/commit/922c05bcf74e3359cc192792d8caa6d690cf24df))
+* **dashboard:** show every code field on a browser script card ([#9579](https://github.com/hashgraph-online/hol-guard/issues/9579)) ([623ede1](https://github.com/hashgraph-online/hol-guard/commit/623ede185c5aac9509230583d8a1d6bc252d6fb9))
+* **gauntlet:** move a failing round to the open-weight fallback while it runs ([#9574](https://github.com/hashgraph-online/hol-guard/issues/9574)) ([ac81521](https://github.com/hashgraph-online/hol-guard/commit/ac815213086400bc039578b72a0d8e95ad5db6c1))
+* **guard:** admit read-only command controls verbs ([#9571](https://github.com/hashgraph-online/hol-guard/issues/9571)) ([e9584a0](https://github.com/hashgraph-online/hol-guard/commit/e9584a03aec00f624003923b7e46468715d5b738))
+* **guard:** honor a Watch setting for package commands from Claude Code, Codex and Devin ([#9560](https://github.com/hashgraph-online/hol-guard/issues/9560)) ([e74ac37](https://github.com/hashgraph-online/hol-guard/commit/e74ac37a38a453de48bf53451a7ee8bb04838550))
+* **guard:** let contained Node runs settle on a default install ([#9538](https://github.com/hashgraph-online/hol-guard/issues/9538)) ([4819a8c](https://github.com/hashgraph-online/hol-guard/commit/4819a8c4cd187fb1421d4f55f93913db18f7677b))
+* **guard:** let rustfmt --check read a module's plain child files ([#9567](https://github.com/hashgraph-online/hol-guard/issues/9567)) ([cf5bfa4](https://github.com/hashgraph-online/hol-guard/commit/cf5bfa4f73a958bbad4232dffd2a677d229f6518))
+* **guard:** offer browser setup only when one sentence asks for browser work ([#9546](https://github.com/hashgraph-online/hol-guard/issues/9546)) ([8d756a3](https://github.com/hashgraph-online/hol-guard/commit/8d756a348a182e8997605dcf28f4a9e24c418ea0))
+* **guard:** read an escape-table backslash and a licence comment correctly in Python heredocs ([#9573](https://github.com/hashgraph-online/hol-guard/issues/9573)) ([1203c6c](https://github.com/hashgraph-online/hol-guard/commit/1203c6ce5e7ce02c53cb68dd1199bda999a18a8e))
+* **guard:** report credential reads in command test and credential paths in MCP configs ([#9558](https://github.com/hashgraph-online/hol-guard/issues/9558)) ([4fd2696](https://github.com/hashgraph-online/hol-guard/commit/4fd2696d30e8e74e804f3e8d3fd96a740ae71ba0))
+* **guard:** run a Python heredoc that imports a project library in the sandbox its python -c form uses ([#9564](https://github.com/hashgraph-online/hol-guard/issues/9564)) ([06b3dc4](https://github.com/hashgraph-online/hol-guard/commit/06b3dc46e55e2a309b6ce5fdab7936c87abf116a))
+* **guard:** send a syntax-check chain to review when a loader or npm variable is exported ([#9539](https://github.com/hashgraph-online/hol-guard/issues/9539)) ([4c95217](https://github.com/hashgraph-online/hol-guard/commit/4c9521792cfa8db4f00d6ef78a149b293d671248))
+* **guard:** treat a literal $ in a git message as text in the workspace sandbox ([#9569](https://github.com/hashgraph-online/hol-guard/issues/9569)) ([762efe7](https://github.com/hashgraph-online/hol-guard/commit/762efe7d2be28769e52e81be3cf214f8e1c1f1ca))
+* **packages:** treat a linked node_modules entry as the local runner ([#9572](https://github.com/hashgraph-online/hol-guard/issues/9572)) ([52af265](https://github.com/hashgraph-online/hol-guard/commit/52af26556a1a3d2eac0c7b6a43fcd6c9307adbf8))
+* **runtime:** settle the direct-lane workspace without the Windows extended prefix ([#9550](https://github.com/hashgraph-online/hol-guard/issues/9550)) ([da2fe18](https://github.com/hashgraph-online/hol-guard/commit/da2fe18610b68216bfb6f039b05336d2b33f3ce7))
+* **runtime:** share the Windows realpath spelling with the MCP relay and launch identity ([#9561](https://github.com/hashgraph-online/hol-guard/issues/9561)) ([473e5f2](https://github.com/hashgraph-online/hol-guard/commit/473e5f2a505b775b54dd185794191c88950a7653))
+* **shell:** allow read-only looks at a sibling checkout from a worktree ([#9551](https://github.com/hashgraph-online/hol-guard/issues/9551)) ([fe29905](https://github.com/hashgraph-online/hol-guard/commit/fe299058f8929f0260be7621b06b8d40ccb896a3))
+* **sink:** ask the resident again when its wrapper plan is momentarily unavailable ([#9562](https://github.com/hashgraph-online/hol-guard/issues/9562)) ([61aa581](https://github.com/hashgraph-online/hol-guard/commit/61aa58118de462f08c8290da5c4b5eed37be56f9))
+* **supply-chain:** let a widely used npm package continue from a watch ([#9528](https://github.com/hashgraph-online/hol-guard/issues/9528)) ([d711c85](https://github.com/hashgraph-online/hol-guard/commit/d711c8591f2628769e2e28a3f2762c1ac1c3d03e))
+
+
+### Performance Improvements
+
+* **guard:** keep network and credential screens on the fast regex engine ([#9545](https://github.com/hashgraph-online/hol-guard/issues/9545)) ([6fc31ad](https://github.com/hashgraph-online/hol-guard/commit/6fc31ad27b21430ada0b8bd5d71172488eaf592f))
+* **guard:** screen Python host reach on ASCII-folded source ([#9555](https://github.com/hashgraph-online/hol-guard/issues/9555)) ([a866179](https://github.com/hashgraph-online/hol-guard/commit/a86617944b38edcc85b4a4721a33d7b4b86ea9b5))
+* **pretool:** screen each imported module once per evaluation ([#9552](https://github.com/hashgraph-online/hol-guard/issues/9552)) ([d7ba0dc](https://github.com/hashgraph-online/hol-guard/commit/d7ba0dcdeb1a0a4558da2b8adc53c8490aadd84f))
+
 ## [3.62.0](https://github.com/hashgraph-online/hol-guard/compare/v3.61.0...v3.62.0) (2026-12-09)
 
 
